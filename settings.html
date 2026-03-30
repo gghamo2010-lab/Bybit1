@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bybit — Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="settings-page">
+  <div class="settings-box">
+    <div class="settings-header">
+      <div class="logo small">BYBIT</div>
+      <button class="back-btn" onclick="location.href='welcome.html'">← Back</button>
+    </div>
+    <div class="settings-title">Account Settings</div>
+    <div class="settings-divider"></div>
+    <div class="settings-row">
+      <div class="settings-field-label">Account Name</div>
+      <div class="settings-field-value">Eyad Nabil</div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-field-label">Account ID</div>
+      <div class="settings-field-value mono" id="acc-id">—</div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-field-label">Account Type</div>
+      <div class="settings-field-value">Standard Account</div>
+    </div>
+    <div class="settings-row">
+      <div class="settings-field-label">Currency</div>
+      <div class="settings-field-value">USD — United States Dollar</div>
+    </div>
+  </div>
+  <script>
+    let id=localStorage.getItem('bybit_account_id');
+    if(!id){id=Math.floor(1000000000+Math.random()*9000000000).toString();localStorage.setItem('bybit_account_id',id);}
+    document.getElementById('acc-id').textContent=id;
+  </script>
+</body>
+</html>

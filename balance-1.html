@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bybit — Balance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="balance-page">
+  <div class="balance-box">
+    <div class="balance-header">
+      <div class="logo small" style="color:#f7a600">BYBIT</div>
+      <button class="close-btn" onclick="location.href='welcome.html'">✕ Close</button>
+    </div>
+    <div class="balance-label">Your account balance</div>
+    <div class="balance-amount" id="bal-display">—</div>
+    <div class="balance-divider"></div>
+    <div class="balance-note">This money is in dollars, not in any other currency</div>
+  </div>
+  <script>
+    const b = parseFloat(localStorage.getItem('bybit_balance')) || 11250;
+    document.getElementById('bal-display').textContent = '$' + b.toLocaleString('en-US',{minimumFractionDigits:2});
+  </script>
+</body>
+</html>
